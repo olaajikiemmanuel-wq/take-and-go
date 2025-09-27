@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Take & Go Chicken</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fff8f0;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(to right, #ff7e5f, #feb47b);
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    header h1 {
+      font-size: 40px;
+      margin: 0;
+    }
+
+    header p {
+      font-size: 18px;
+    }
+
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 40px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 20px;
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 12px;
+      max-height: 180px;
+      object-fit: cover;
+    }
+
+    .card h3 {
+      margin: 15px 0 5px;
+      color: #ff7e5f;
+    }
+
+    .price {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .order-btn {
+      display: inline-block;
+      background: linear-gradient(to right, #ff7e5f, #feb47b);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .order-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    /* Order form */
+    .order-section {
+      background: white;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+
+    .order-section h2 {
+      text-align: center;
+      color: #ff7e5f;
+      margin-bottom: 20px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input, select, textarea {
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      width: 100%;
+    }
+
+    button {
+      background: linear-gradient(to right, #ff7e5f, #feb47b);
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    #total {
+      font-size: 20px;
+      font-weight: bold;
+      color: #ff7e5f;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    /* Delivery Fee Table */
+    .delivery-fee {
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    .delivery-fee table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    .delivery-fee th, .delivery-fee td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      font-size: 16px;
+    }
+
+    .delivery-fee th {
+      background: #ff7e5f;
+      color: white;
+    }
+
+    footer {
+      background: #333;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>🍗 Take & Go Chicken 🍗</h1>
+    <p>Delicious, Crispy & Affordable – Order Now!</p>
+    <a href="#menu" class="order-btn">View Menu</a>
+  </header>
+
+  <!-- Menu Section -->
+  <section id="menu" class="menu">
+    <div class="card">
+      <img src="https://i.imgur.com/DJC9nsL.jpeg" alt="Fried Chicken">
+      <h3>Fried Chicken</h3>
+      <p class="price">₦2000</p>
+      <a href="#order" class="order-btn">Order Now</a>
+    </div>
+    <div class="card">
+      <img src="https://i.imgur.com/HpCb5uM.jpeg" alt="Spicy Chicken">
+      <h3>Spicy Chicken</h3>
+      <p class="price">₦2200</p>
+      <a href="#order" class="order-btn">Order Now</a>
+    </div>
+    <div class="card">
+      <img src="https://tse1.mm.bing.net/th/id/OIP.rCgUrc9JuY4C8M-K952FdgHaHa?pid=Api" alt="Family Pack">
+      <h3>Family Pack (5 pcs)</h3>
+      <p class="price">₦9000</p>
+      <a href="#order" class="order-btn">Order Now</a>
+    </div>
+  </section>
+
+  <!-- Order Form -->
+  <section id="order" class="order-section">
+    <h2>Place Your Order</h2>
+    <form action="https://formspree.io/f/xrbybnyd" method="POST">
+      <input type="text" name="name" placeholder="Full Name" required>
+
+      <!-- Menu selection -->
+      <select id="item" name="item" required>
+        <option value="">Select Item</option>
+        <option value="Fried Chicken" data-price="2000">Fried Chicken - ₦2000</option>
+        <option value="Spicy Chicken" data-price="2200">Spicy Chicken - ₦2200</option>
+        <option value="Family Pack" data-price="9000">Family Pack (5 pcs) - ₦9000</option>
+      </select>
+
+      <input type="number" id="quantity" name="quantity" placeholder="Quantity" min="1" required>
+      <input type="text" name="address" placeholder="Delivery Address" required>
+      
+      <!-- Location dropdown -->
+      <select id="location" name="location" required>
+        <option value="">Select Location</option>
+        <option value="Lagos" data-fee="1000">Lagos (+₦1,000)</option>
+        <option value="Abuja" data-fee="1500">Abuja (+₦1,500)</option>
+        <option value="Ibadan" data-fee="800">Ibadan (+₦800)</option>
+        <option value="Port Harcourt" data-fee="1200">Port Harcourt (+₦1,200)</option>
+        <option value="Kano" data-fee="2000">Kano (+₦2,000)</option>
+        <option value="Other" data-fee="2500">Other (+₦2,500)</option>
+      </select>
+      
+      <input type="tel" name="phone" placeholder="Phone Number" required>
+      <textarea name="note" rows="3" placeholder="Extra Notes (optional)"></textarea>
+      
+      <!-- Total Price -->
+      <div id="total">Total: ₦0</div>
+      <!-- Hidden field to send total price -->
+      <input type="hidden" id="total_price" name="total_price" value="₦0">
+
+      <button type="submit">Submit Order</button>
+    </form>
+
+    <!-- Delivery Fee Breakdown -->
+    <div class="delivery-fee">
+      <h3>🚚 Delivery Fee Breakdown</h3>
+      <table>
+        <tr>
+          <th>Location</th>
+          <th>Delivery Fee</th>
+        </tr>
+        <tr>
+          <td>Lagos</td>
+          <td>₦1,000</td>
+        </tr>
+        <tr>
+          <td>Abuja</td>
+          <td>₦1,500</td>
+        </tr>
+        <tr>
+          <td>Ibadan</td>
+          <td>₦800</td>
+        </tr>
+        <tr>
+          <td>Port Harcourt</td>
+          <td>₦1,200</td>
+        </tr>
+        <tr>
+          <td>Kano</td>
+          <td>₦2,000</td>
+        </tr>
+        <tr>
+          <td>Other</td>
+          <td>₦2,500</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>📍 Lagos, Nigeria | 📞 +234 000 000 0000 | ✉️ olaajikiemmanuel@gmail.com</p>
+    <p>&copy; 2025 Take & Go Chicken</p>
+  </footer>
+
+  <!-- Script for price + delivery fee -->
+  <script>
+    const itemSelect = document.getElementById('item');
+    const quantityInput = document.getElementById('quantity');
+    const locationSelect = document.getElementById('location');
+    const totalDiv = document.getElementById('total');
+    const hiddenTotal = document.getElementById('total_price');
+
+    function updateTotal() {
+      const selectedItem = itemSelect.options[itemSelect.selectedIndex];
+      const selectedLocation = locationSelect.options[locationSelect.selectedIndex];
+
+      const price = selectedItem.getAttribute('data-price');
+      const fee = selectedLocation ? selectedLocation.getAttribute('data-fee') : 0;
+      const qty = quantityInput.value;
+
+      if (price && qty > 0) {
+        const subtotal = price * qty;
+        const delivery = parseInt(fee) || 0;
+        const total = subtotal + delivery;
+
+        totalDiv.textContent = "Total: ₦" + total.toLocaleString() + 
+          " (₦" + subtotal.toLocaleString() + " + Delivery ₦" + delivery.toLocaleString() + ")";
+        hiddenTotal.value = "₦" + total.toLocaleString();
+      } else {
+        totalDiv.textContent = "Total: ₦0";
+        hiddenTotal.value = "₦0";
+      }
+    }
+
+    itemSelect.addEventListener('change', updateTotal);
+    quantityInput.addEventListener('input', updateTotal);
+    locationSelect.addEventListener('change', updateTotal);
+  </script>
+</body>
+</html>
